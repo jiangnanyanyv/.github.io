@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 移动端适配核心标签 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 | 计算机专业学生作品集</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        :root {
+            --main-color: #409eff;
+            --light-blue: #e8f4ff;
+            --text-gray: #666;
+            --light-gray: #f5f7fa;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            z-index: 999;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--main-color);
+        }
+        .nav-list {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-list li a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+        .nav-list li a:hover {
+            color: var(--main-color);
+        }
+        /* 移动端导航隐藏菜单 */
+        .menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* 通用容器与区块样式 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 3px;
+            background: var(--main-color);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+        }
+
+        /* 个人简介区域 */
+        .about {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+        .avatar-box {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--light-blue);
+            flex-shrink: 0;
+        }
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* 无外部图片，使用纯色替代，可自行替换本地图片 */
+            background-color: #b4d8f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+        .about-text h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        .about-text p {
+            color: var(--text-gray);
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        /* 专业技能板块 */
+        .skills-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .skill-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-6px);
+        }
+        .skill-card h3 {
+            color: var(--main-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .skill-progress {
+            height: 100%;
+            background: var(--main-color);
+            border-radius: 4px;
+        }
+
+        /* 兴趣爱好板块 */
+        .hobby-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+        .hobby-item {
+            background: var(--white);
+            padding: 25px 10px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        .hobby-item span {
+            font-size: 40px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* 项目展示区域 */
+        .project-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .project-img {
+            height: 180px;
+            background-color: #c9e0f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        .project-info {
+            padding: 20px;
+        }
+        .project-info h3 {
+            margin-bottom: 10px;
+        }
+        .project-info p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* 留言联系板块 */
+        .contact-box {
+            background: var(--white);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 12px;
+        }
+        .form-item {
+            margin-bottom: 20px;
+        }
+        .form-item label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-item input, .form-item textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--main-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: #337ecc;
+        }
+
+        /* 页脚版权 */
+        footer {
+            background: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* 移动端响应式适配 */
+        @media screen and (max-width:768px) {
+            .nav-list {
+                display: none;
+            }
+            .menu-btn {
+                display: block;
+            }
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+            .avatar-box {
+                margin: 0 auto;
+            }
+            .section-title {
+                font-size: 22px;
+            }
+            .container {
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">我的个人主页</div>
+            <ul class="nav-list">
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#skills">专业技能</a></li>
+                <li><a href="#hobby">兴趣爱好</a></li>
+                <li><a href="#project">项目展示</a></li>
+                <li><a href="#contact">留言联系</a></li>
+            </ul>
+            <div class="menu-btn">☰</div>
+        </div>
+    </header>
+
+    <!-- 个人简介区域 -->
+    <section id="about" class="container">
+        <h2 class="section-title">关于我</h2>
+        <div class="about">
+            <div class="avatar-box">
+                <!-- 可替换为本地图片 src="./avatar.jpg" -->
+                <div>头像</div>
+            </div>
+            <div class="about-text">
+                <h2>韦紫博</h2>
+                <p>专业：计算机应用技术 | 大一学生</p>
+                <p>简介：热爱前端开发、程序设计，喜欢钻研网页制作与交互效果，课余喜欢旅游、听歌、研究美食。</p>
+                <p>目标：持续学习前后端技术，独立完成更多完整网站项目，积累实战开发经验。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业技能板块 -->
+    <section id="skills" class="container" style="background:#fff;margin:20px auto;border-radius:12px;">
+        <h2 class="section-title">专业技能</h2>
+        <div class="skills-wrap">
+            <div class="skill-card">
+                <h3>HTML + CSS</h3>
+                <p>页面布局、响应式开发、简约UI设计</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:85%"></div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3>JavaScript</h3>
+                <p>基础交互、简单动画、表单验证</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:70%"></div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3>Java</h3>
+                <p>基础语法、简单控制台程序</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:60%"></div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3>C# & Unity</h3>
+                <p>游戏基础脚本、简单2D小游戏开发</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:55%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 兴趣爱好板块 -->
+    <section id="hobby" class="container">
+        <h2 class="section-title">兴趣爱好</h2>
+        <div class="hobby-wrap">
+            <div class="hobby-item">
+                <span>🎵</span>
+                <p>音乐</p>
+            </div>
+            <div class="hobby-item">
+                <span>🍜</span>
+                <p>美食</p>
+            </div>
+            <div class="hobby-item">
+                <span>✈️</span>
+                <p>旅游</p>
+            </div>
+            <div class="hobby-item">
+                <span>🎮</span>
+                <p>游戏</p>
+            </div>
+            <div class="hobby-item">
+                <span>📖</span>
+                <p>阅读</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目展示板块 -->
+    <section id="project" class="container" style="background:#fff;margin:20px auto;border-radius:12px;">
+        <h2 class="section-title">项目展示</h2>
+        <div class="project-wrap">
+            <div class="project-card">
+                <div class="project-img">期末个人单页网站</div>
+                <div class="project-info">
+                    <h3>个人作品集官网</h3>
+                    <p>技术：HTML+CSS+原生JS，响应式布局，适配手机电脑，本次期末大作业项目。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">简易登录页面</div>
+                <div class="project-info">
+                    <h3>登录注册表单页面</h3>
+                    <p>技术：HTML、CSS、JS表单校验，包含账号密码验证、错误提示交互。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">2D小游戏</div>
+                <div class="project-info">
+                    <h3>Unity简易射击小游戏</h3>
+                    <p>技术：C#、Unity引擎，基础人物移动、子弹碰撞计分逻辑。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 留言联系板块 -->
+    <section id="contact" class="container">
+        <h2 class="section-title">留言联系我</h2>
+        <div class="contact-box">
+            <form id="msgForm">
+                <div class="form-item">
+                    <label>你的姓名</label>
+                    <input type="text" id="username" placeholder="请输入姓名" required>
+                </div>
+                <div class="form-item">
+                    <label>联系方式</label>
+                    <input type="text" id="userTel" placeholder="手机号/邮箱">
+                </div>
+                <div class="form-item">
+                    <label>留言内容</label>
+                    <textarea id="userMsg" rows="5" placeholder="写下你想说的话..."></textarea>
+                </div>
+                <button class="submit-btn" type="submit">提交留言</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 底部版权 -->
+    <footer>
+        <p>© 2026 韦紫博 个人主页 | 所有代码独立完成 期末大作业</p>
+    </footer>
+
+    <!-- 内嵌JavaScript 简单交互功能 -->
+    <script>
+        // 1. 表单提交弹窗提示
+        const form = document.getElementById("msgForm");
+        form.addEventListener("submit", function(e) {
+            e.preventDefault(); // 阻止页面刷新
+            const name = document.getElementById("username").value;
+            alert(`留言提交成功！${name}，感谢你的反馈~`);
+            form.reset(); // 清空表单
+        })
+
+        // 2. 平滑滚动 点击导航跳转
+        const navLinks = document.querySelectorAll(".nav-list a");
+        navLinks.forEach(item => {
+            item.addEventListener("click", function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute("href");
+                const targetDom = document.querySelector(targetId);
+                targetDom.scrollIntoView({
+                    behavior: "smooth"
+                })
+            })
+        })
+
+        // 3. 移动端简易菜单弹窗（拓展功能，可自行完善）
+        const menuBtn = document.querySelector(".menu-btn");
+        menuBtn.addEventListener("click", ()=>{
+            alert("移动端菜单功能，可自行拓展侧边栏导航");
+        })
+
+        // 4. 滚动监听：导航栏轻微变色效果
+        window.addEventListener("scroll", function() {
+            const header = document.querySelector("header");
+            if(window.scrollY > 50) {
+                header.style.background = "#fafcff";
+            } else {
+                header.style.background = "#ffffff";
+            }
+        })
+    </script>
+</body>
+</html>
